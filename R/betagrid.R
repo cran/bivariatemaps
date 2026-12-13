@@ -1,7 +1,43 @@
 #' betagrid: Calculates Beta Diversity for all the Grid Cells in Comparison with Their Nearest Neighbor Cells
 #' @export
 #' @examples
-#' # https://rfunctions.blogspot.com/2015/08/calculating-beta-diversity-on-grid.html
+#' # Make sure to load packages:
+#' #library(rgdal)
+#' #library(rgeos)
+#' #library(picante)
+#' #library(betapart)
+#' #library(CommEcol)
+#'
+#' # Download the following file: https://www.mediafire.com/?k480ginars89dpb
+#'
+#' # Then, load the grid (shapefile). This is a grid of 0.25 degree lat/long of Cerrado
+#' #shape <- readOGR(choose.files(), "final_shape")
+#'
+#' # Load the species occurrences. These are the occurrences (not real, just as example)
+#' #of some mammals of Cerrado
+#' #occurrences <- read.table(choose.files(), row.names=1, head=T)
+#'
+#' # And load the phylogeny of these species (if you want to calculate
+#' #phylogenetic beta diversity):
+#' #phylo <- read.tree(choose.files())
+#'
+#' # We have to know which 'features' correspond to the longitude (x) and latitude (y).
+#' #Type the following code and observe that the second (2) feature corresponds to
+#' #longitude while the third (3) corresponds to latitude. We need these numbers.
+#' #names(shape)
+#'
+#' # Call the function and get results! Let us calculate beta diversity for each focal cell.
+#' #Note that the function will return results containing four columns: number of grid cell,
+#' #the mean turnover partition of beta diversity, the mean nestedness partition of
+#' #beta diversity, and the mean total beta diversity. Also, note that radius equals 0.25 degree,
+#' #which is the same size as the resolution of our grid. This will make the function use
+#' #only the 8 (or fewer) adjacent cells in relation to the focal cells. If you want
+#' #more neighbor cells to be included in the analysis, you can use the
+#' #double (0.5 in this example) or greater values.
+#' #results <- betagrid(gridshp=shape, comp=occurrences, xfeature=2, yfeature=3,
+#' #radius=0.25, index="sorensen")
+#'
+#' # For more info: https://rfunctions.blogspot.com/2015/08/calculating-beta-diversity-on-grid.html
 #' @description Uses a 'gridded' shapefile and its corresponding community data matrix to calculate beta diversity for each focal grid cell in relation to its neighbor cells (for example, 8 nearest neighbors).
 #' @return A data frame with values of mean turnover, mean nestedness, and mean beta diversity for each grid cell.
 #' @param gridshp Gridded Shapefile ("SpatialPolygonsDataFrame").

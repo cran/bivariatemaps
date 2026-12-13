@@ -18,5 +18,28 @@ A phylogeny that starts at the common ancestor of the provided sample.
 Uses a sample of species to get the phylogeny that starts at the common ancestor of the sample.
 }
 \examples{
+# First, download these two files:
+# Download the 'source' phylogeny (all five species):
+# http://www.mediafire.com/?px7a657ufgrblct
+# Download '.csv' file (observe the three Tapirus spp in first row):
+# https://www.mediafire.com/file/2a4cdz300iubm6e/samplesp.csv/file
+
+# Make sure to load these packages:
+#library(ape)
+#library(picante)
+
+#tree<-read.tree(choose.files()) # load tree
+#tree<-as.phylo(tree) # transform into phylo class
+
+# load sample file (notice the 'head=T' argument-it will make the columns' names
+#equal to species' names placed in the table's first row)
+#sample<-read.csv(choose.files(),head=T,sep=";")
+
+
+# Call the function:
+#anctree<-ancestree(sample,tree)
+#plot(anctree)
+
+# For more info:
 # https://rfunctions.blogspot.com/2013/04/ancestree-function-get-phylogeny-that.html
 }

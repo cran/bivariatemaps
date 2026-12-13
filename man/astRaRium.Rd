@@ -13,5 +13,12 @@ You play the game. You can succeed or fail.
 Generate infinite minigames based on the Astrarium minigame, from "Dragon Age: Inquisition". You have to click on the stars (asterisks) to find a path that that reveals the same image as shown while not repeating connections already made once. When it begins (by typing "astRaRium()" ), it will ask you for the desired number of stars and the number of links between pairs of stars. A good number is 12 and 9, respectively.
 }
 \examples{
-# https://rfunctions.blogspot.com/2021/05/astrarium2-r-game-about-linking-stars.html
+# Make sure to load packages:
+#library(data.table)
+#library(stringr)
+# astRaRium()
+
+# Enhanced java version: https://github.com/hidasi/AstrariumJAVA
+# For more info:
+#https://rfunctions.blogspot.com/2021/05/astrarium2-r-game-about-linking-stars.html
 }

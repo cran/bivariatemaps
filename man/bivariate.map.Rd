@@ -4,14 +4,7 @@
 \alias{bivariate.map}
 \title{bivariate.map: Create a Bivariate Map}
 \usage{
-bivariate.map(
-  rasterx,
-  rastery,
-  colormatrix,
-  nquantiles = 10,
-  trivariate = F,
-  rasterz
-)
+bivariate.map(rasterx, rastery, colormatrix, nquantiles = 10)
 }
 \arguments{
 \item{rasterx}{raster}
@@ -21,10 +14,6 @@ bivariate.map(
 \item{colormatrix}{color matrix from colmat() function}
 
 \item{nquantiles}{number of quantiles in color matrix (same as used when using colmat() function)}
-
-\item{trivariate}{boolean indicating if should use a third raster for a "trivariate" map where the third variable corresponds to the transparency (alpha) of colors.}
-
-\item{rasterz}{raster (only if trivariate=T)}
 }
 \value{
 A plot with the bivariate map.
@@ -33,5 +22,25 @@ A plot with the bivariate map.
 Creates a Bivariate Map using two rasters and a color matrix created with colmat() function.
 }
 \examples{
-# https://rfunctions.blogspot.com/2015/03/bivariate-maps-bivariatemap-function.html
+# Make sure to load the packages:
+#library(classInt)
+#library(raster)
+#library(dismo)
+#library(XML)
+#library(maps)
+#library(sp)
+#library(geodata)
+#library(bivariatemaps)
+
+# Use ‘geodata’ to download temperature and precipitation rasters:
+#bclim <- worldclim_global(var="tavg", res=10,  path=tempdir())
+#bclim2 <- worldclim_global(var="prec", res=10,  path=tempdir())
+
+# Use ‘bivariatemaps’ package to generate the color matrix and the bivariate map:
+#col.matrix<-colmat(nquantiles=10, upperleft="blue", upperright="green",
+#bottomleft="grey", bottomright="red")
+
+#bivmap<-bivariate.map(bclim,bclim2, colormatrix=col.matrix, nquantiles=10)
+
+# For more info: https://rfunctions.blogspot.com/2015/03/bivariate-maps-bivariatemap-function.html
 }

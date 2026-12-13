@@ -1,9 +1,26 @@
 #' colmat: Create a Color Matrix
 #' @export
 #' @examples
-#' col.matrix<-colmat(nquantiles=10, xlab="My x label", ylab="My y label")
+#' # Make sure to load the packages:
+#' #library(classInt)
+#' #library(raster)
+#' #library(dismo)
+#' #library(XML)
+#' #library(maps)
+#' #library(sp)
+#' #library(geodata)
+#' #library(bivariatemaps)
 #'
-#' # https://rfunctions.blogspot.com/2015/03/bivariate-maps-bivariatemap-function.html
+#' # Use ‘geodata’ to download temperature and precipitation rasters:
+#' #bclim <- worldclim_global(var="tavg", res=10,  path=tempdir())
+#' #bclim2 <- worldclim_global(var="prec", res=10,  path=tempdir())
+#'
+#' # Use ‘bivariatemaps’ package to generate the color matrix and the bivariate map:
+#' #col.matrix<-colmat(nquantiles=10, upperleft="blue",
+#' #upperright="green", bottomleft="grey", bottomright="red")
+#' #bivmap<-bivariate.map(bclim,bclim2, colormatrix=col.matrix, nquantiles=10)
+#'
+#' # For more info: https://rfunctions.blogspot.com/2015/03/bivariate-maps-bivariatemap-function.html
 #' @description Creates a color matrix to be used in bivariate.map() function.
 #' @return Two outputs: a color matrix object to be used in bivariate.map() function, and a plot of the color matrix.
 #' @param nquantiles numeric variable for number of quantiles in color matrix
